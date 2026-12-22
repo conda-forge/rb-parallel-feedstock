@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  name: parallel
+  version: "2.3.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-parallel
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/parallel.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r parallel -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r parallel -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/parallel
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/MIT-LICENSE.txt
+  summary: Run any kind of code in parallel processes
+  repository: https://github.com/grosser/parallel
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
