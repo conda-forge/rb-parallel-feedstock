@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: parallel
-  version: "2.3.0"
+  version: "2.3.1"
   ruby_min: "3.3"
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
-  sha256: f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+  sha256: 3cec4d2f5dadff562e50599f1f36cab8742e14c346bfc6404fbf645369532bca
 
 build:
   number: 0
